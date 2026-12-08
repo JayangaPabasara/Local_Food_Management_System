@@ -4,6 +4,7 @@ import "./AdminLogin.css";
 import { toast } from "react-toastify";
 
 const AdminLogin = ({ setAdminName }) => {
+  const url = import.meta.env.VITE_API_URL;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
