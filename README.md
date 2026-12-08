@@ -1,3 +1,5 @@
+Live :- https://localfoodmanagementsystemlocalhelaya-lbtzoog2p-vkurenus.vercel.app/
+
 # Local Food Management System (MERN Stack Project)
 
 Welcome to the **Local Food Management System** repository! This project was collaboratively developed by Group 8 Members to provide a seamless food management platform. The system is designed to handle inventory, orders, payments, deliveries, suppliers, and customer management effectively.
