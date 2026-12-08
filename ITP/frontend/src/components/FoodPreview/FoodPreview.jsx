@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const FoodPreview = () => {
+  const url = import.meta.env.VITE_API_URL
   const { food_list, addToCart } = useContext(StoreContext);
   const { id } = useParams();
   const navigate = useNavigate();
@@ -65,7 +66,7 @@ const FoodPreview = () => {
   return (
     <div className="food-preview-container">
       <img
-        src={`http://localhost:4000/images/${foodItem.image}`}
+        src={`${url}/images/${foodItem.image}`}
         alt={foodItem.name}
         className="food-preview-image"
       />

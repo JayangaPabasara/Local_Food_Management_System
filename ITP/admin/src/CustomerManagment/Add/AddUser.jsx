@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from 'react-toastify';
 
 const AddUser = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [formData, setFormData] = useState({
     name: '',
     username: '',
@@ -26,7 +27,7 @@ const AddUser = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:4000/api/user/add', formData);
+      const response = await axios.post(`${url}/api/user/add`, formData);
       toast.success('User Added!')
       navigate('/customer/list')
     } catch (error) {

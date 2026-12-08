@@ -13,6 +13,7 @@ import html2canvas from "html2canvas";
 import TopSoldItemsPieChart from "../../Visualization/TopSoldItemsPieChart.jsx";
 
 const ListOrder = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -30,7 +31,7 @@ const ListOrder = () => {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/order");
+        const response = await axios.get(`${url}/api/order`);
         if (response.data.success) {
           setOrders(response.data.orders);
         } else {
@@ -86,7 +87,7 @@ const ListOrder = () => {
   const handleDelete = async () => {
     try {
       await axios.delete(
-        `http://localhost:4000/api/order/delete/${orderToDelete}`
+        `${url}api/order/delete/${orderToDelete}`
       );
       setOrders(orders.filter((order) => order._id !== orderToDelete));
       toast.success("Order removed");

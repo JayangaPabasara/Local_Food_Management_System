@@ -6,6 +6,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
 const EditExpense = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [formData, setFormData] = useState({
     supplierName: "",
     orderID: "",
@@ -30,7 +31,7 @@ const EditExpense = () => {
     const fetchSuppliersWithOrders = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:4000/api/supplier-orders/suppliers-with-orders"
+          `${url}/api/supplier-orders/suppliers-with-orders`
         );
         setSuppliers(response.data);
       } catch (error) {
@@ -45,7 +46,7 @@ const EditExpense = () => {
   const fetchSupplierOrderDetails = async (supplierId) => {
     try {
       const response = await axios.get(
-        `http://localhost:4000/api/supplier-orders/by-supplier/${supplierId}`
+        `${url}/api/supplier-orders/by-supplier/${supplierId}`
       );
 
       if (response.data.length > 0) {
@@ -72,7 +73,7 @@ const EditExpense = () => {
     const fetchExpense = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:4000/api/expenses/${id}`
+          `${url}/api/expenses/${id}`
         );
         const expense = response.data;
 
@@ -130,7 +131,7 @@ const EditExpense = () => {
 
     try {
       await axios.put(
-        `http://localhost:4000/api/expenses/update/${id}`,
+        `${url}/api/expenses/update/${id}`,
         formData
       );
       toast.success("Expense updated");

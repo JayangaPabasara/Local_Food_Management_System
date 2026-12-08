@@ -3,6 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 const AddAdmin = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -23,7 +24,7 @@ const AddAdmin = () => {
     e.preventDefault();
 
     try {
-      await axios.post("http://localhost:4000/api/admin/add", formData);
+      await axios.post(`${url}/api/admin/add`, formData);
       alert("Admin added successfully!");
       navigate("/admin/list"); // Navigate back to AdminList after successful addition
     } catch (error) {

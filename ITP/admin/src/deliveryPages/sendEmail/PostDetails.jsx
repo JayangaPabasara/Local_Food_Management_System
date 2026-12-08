@@ -6,6 +6,7 @@ import emailjs from "@emailjs/browser";
 import "./PostDetail.css";
 
 const PostDetails = () => {
+  const url = import.meta.env.VITE_API_URL;
   const { id } = useParams(); // Extract the ID from the URL
   const [delivery, setDelivery] = useState(null); // State to store delivery details
   const [error, setError] = useState(null); // State to handle errors
@@ -14,7 +15,7 @@ const PostDetails = () => {
     const fetchDelivery = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:4000/api/delivery/delivery/${id}`
+          `${url}/api/delivery/delivery/${id}`
         );
         if (response.data.success) {
           setDelivery(response.data.delivery); // Store the delivery details in state
@@ -46,7 +47,7 @@ const PostDetails = () => {
     fetchDelivery();
   }, [id]);
   const sendEmail = () => {
-    const confirmUrl = `http://localhost:4000/api/delivery/confirm/${delivery.DeliveryId}`;
+    const confirmUrl = `${url}/api/delivery/confirm/${delivery.DeliveryId}`;
 
     const templateParams = {
       from_name: "LOCAL HELAYA TEAM.",

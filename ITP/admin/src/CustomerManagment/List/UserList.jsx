@@ -9,6 +9,7 @@ import jsPDF from "jspdf";
 import autoTable from 'jspdf-autotable';
 
 const UserList = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [users, setUsers] = useState([]);
   const [totalUsers, setTotalUsers] = useState(0);
   const [totalActiveUsers, setTotalActiveUsers] = useState(0);
@@ -20,7 +21,7 @@ const UserList = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get("http://localhost:4000/api/user");
+      const response = await axios.get(`${url}/api/user`);
       setUsers(response.data);
       setTotalUsers(response.data.length);
       setTotalActiveUsers(response.data.filter(user => user.active).length);
@@ -33,7 +34,7 @@ const UserList = () => {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this user?")) {
       try {
-        await axios.delete(`http://localhost:4000/api/user/delete/${id}`);
+        await axios.delete(`${url}/api/user/delete/${id}`);
         fetchUsers(); // Refresh the list
         toast.success('Customer deleted successfully!');
       } catch (error) {
@@ -46,7 +47,7 @@ const UserList = () => {
   const handleToggleActive = async (id, currentStatus) => {
     const newStatus = !currentStatus; // Toggle the current status
     try {
-      await axios.patch(`http://localhost:4000/api/users/status/${id}`, { active: newStatus });
+      await axios.patch(`${url}/api/users/status/${id}`, { active: newStatus });
       fetchUsers(); // Refresh the user list
       toast.success(`User has been ${newStatus ? 'activated' : 'deactivated'} successfully!`);
     } catch (error) {

@@ -5,6 +5,7 @@ import "./EditOrder.css";
 import { toast } from "react-toastify";
 
 const EditOrder = ({ url }) => {
+  const app_url = import.meta.env.VITE_API_URL;
   const { id } = useParams();
   const navigate = useNavigate();
   const [order, setOrder] = useState(null);
@@ -15,7 +16,7 @@ const EditOrder = ({ url }) => {
     const fetchOrder = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:4000/api/order/${id}`
+          `${app_url}/api/order/${id}`
         );
         if (response.data.success) {
           setOrder(response.data.order);
@@ -36,7 +37,7 @@ const EditOrder = ({ url }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.put(`http://localhost:4000/api/order/update/${id}`, order);
+      await axios.put(`${app_url}/api/order/update/${id}`, order);
       navigate("/order");
       toast.success("Order updated");
     } catch (error) {

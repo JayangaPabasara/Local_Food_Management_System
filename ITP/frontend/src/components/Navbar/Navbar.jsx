@@ -8,6 +8,7 @@ import "react-toastify/dist/ReactToastify.css";
 import PromocodePopup from "../PromoCodePopUp/PromoCodePopup.jsx"
 
 const Navbar = ({ setShowLogin }) => {
+  const url = import.meta.env.VITE_API_URL;
   const [menu, setMenu] = useState("Home");
   const [showPromocodePopup, setShowPromocodePopup] = useState(false);
   const { getTotalCartAmount, token, setToken, userName, setCartItems } =
@@ -22,7 +23,7 @@ const Navbar = ({ setShowLogin }) => {
 
   const fetchUserData = async (token) => {
     try {
-      const response = await fetch("http://localhost:4000/api/user/profile", {
+      const response = await fetch(`${url}/api/user/profile`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

@@ -8,6 +8,7 @@ import "./AddSupplierPayment.css";
 import "../paymentStyle/paymentform.css";
 
 const AddSupplierPayment = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [formData, setFormData] = useState({
     supplierName: "",
     orderID: "",
@@ -32,7 +33,7 @@ const AddSupplierPayment = () => {
     const fetchSuppliersWithOrders = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:4000/api/supplier-orders/suppliers-with-orders"
+          `${url}/api/supplier-orders/suppliers-with-orders`
         );
         setSuppliers(response.data);
       } catch (error) {
@@ -47,7 +48,7 @@ const AddSupplierPayment = () => {
   const fetchSupplierOrderDetails = async (supplierId) => {
     try {
       const response = await axios.get(
-        `http://localhost:4000/api/supplier-orders/by-supplier/${supplierId}`
+        `${url}/api/supplier-orders/by-supplier/${supplierId}`
       );
 
       if (response.data.length > 0) {
@@ -98,7 +99,7 @@ const AddSupplierPayment = () => {
     e.preventDefault();
     if (validateForm()) {
       try {
-        await axios.post("http://localhost:4000/api/expenses/create", formData);
+        await axios.post(`${url}/api/expenses/create`, formData);
         toast.success("Payment added");
         navigate("/list-payment");
       } catch (error) {

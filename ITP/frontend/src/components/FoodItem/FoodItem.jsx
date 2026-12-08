@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { getImageUrl } from "../../utils/getImageUrl";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+const url = import.meta.env.VITE_API_URL;
 
 const toastOptions = {
   position: "top-right",
@@ -44,7 +44,7 @@ const FoodItem = ({ id, name, price, description, image, unit, quantity }) => {
         <div className="food-item-img-container">
           <img
             className={`food-item-image ${isOutOfStock ? "blurred" : ""}`}
-            src={getImageUrl(image, API_URL)}
+            src={getImageUrl(image, url)}
             alt={name}
           />
           {isOutOfStock && (

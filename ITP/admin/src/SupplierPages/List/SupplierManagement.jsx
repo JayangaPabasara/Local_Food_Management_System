@@ -12,6 +12,7 @@ import { assets } from "../../assets/assets.js";
 import { toast } from "react-toastify";
 
 const SupplierManagement = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [suppliers, setSuppliers] = useState([]);
   const [orders, setOrders] = useState([]);
   const [notification, setNotification] = useState("");
@@ -56,13 +57,13 @@ const SupplierManagement = () => {
 
   useEffect(() => {
     const fetchSuppliers = async () => {
-      const response = await fetch("http://localhost:4000/api/suppliers");
+      const response = await fetch(`${url}/api/suppliers`);
       const data = await response.json();
       setSuppliers(data);
     };
 
     const fetchOrders = async () => {
-      const response = await fetch("http://localhost:4000/api/supplier-orders");
+      const response = await fetch(`${url}/api/supplier-orders`);
       const data = await response.json();
       setOrders(data);
     };
@@ -238,7 +239,7 @@ const SupplierManagement = () => {
   const handleDeleteSupplier = async (id) => {
     if (window.confirm("Are you sure you want to delete this supplier?")) {
       const response = await fetch(
-        `http://localhost:4000/api/suppliers/delete/${id}`,
+        `${url}/api/suppliers/delete/${id}`,
         { method: "DELETE" }
       );
       const result = await response.json(); // Log the result
@@ -256,7 +257,7 @@ const SupplierManagement = () => {
   const handleDeleteOrder = async (id) => {
     if (window.confirm("Are you sure you want to delete this order?")) {
       const response = await fetch(
-        `http://localhost:4000/api/supplier-orders/delete/${id}`,
+        `${url}/api/supplier-orders/delete/${id}`,
         { method: "DELETE" }
       );
       if (response.ok) {

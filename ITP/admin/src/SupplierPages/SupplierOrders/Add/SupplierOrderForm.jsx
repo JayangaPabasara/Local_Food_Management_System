@@ -5,6 +5,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { Form, Button, Row, Col } from 'react-bootstrap';
 
 const SupplierOrderForm = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [suppliers, setSuppliers] = useState([]);
   const [selectedSupplier, setSelectedSupplier] = useState('');
   const [productName, setProductName] = useState('');
@@ -14,7 +15,7 @@ const SupplierOrderForm = () => {
 
   useEffect(() => {
     // Fetch suppliers from the API
-    axios.get('http://localhost:4000/api/suppliers')
+    axios.get('${url}/api/suppliers')
       .then(response => {
         setSuppliers(response.data);
       })
@@ -56,7 +57,7 @@ const SupplierOrderForm = () => {
       unitPrice: parseFloat(unitPrice)
     };
 
-    axios.post('http://localhost:4000/api/supplier-orders/add', orderData)
+    axios.post(`${url}/api/supplier-orders/add`, orderData)
       .then(response => {
         toast.success('Order added successfully!');
         // Reset form

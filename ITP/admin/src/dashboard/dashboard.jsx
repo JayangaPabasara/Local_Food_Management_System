@@ -7,6 +7,7 @@ import IncomeExpenseLineGraph from "../Visualization/IncomeExpenseLineGraph.jsx"
 import { Link } from "react-router-dom";
 
 const Dashboard = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [lowStockCount, setLowStockCount] = useState(0);
   const [outOfStockCount, setOutOfStockCount] = useState(0);
   const [salesCount, setSalesCount] = useState(0);
@@ -23,7 +24,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchFoods = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/food/list");
+        const response = await axios.get(`${url}/api/food/list`);
         if (response.data.success) {
           const foodItems = response.data.data;
 
@@ -47,7 +48,7 @@ const Dashboard = () => {
 
     const fetchOrders = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/order");
+        const response = await axios.get(`${url}/api/order`);
         if (response.data.success) {
           const orders = response.data.orders;
           setOrders(orders);
@@ -73,7 +74,7 @@ const Dashboard = () => {
 
     const fetchChartData = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/food/list");
+        const response = await axios.get(`${url}/api/food/list`);
         const allItems = response.data.data;
 
         const provinceCategoryData = allItems.reduce((acc, item) => {
@@ -117,9 +118,9 @@ const Dashboard = () => {
 
     const fetchPayments = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/payment");
+        const response = await axios.get(`${url}/api/payment`);
         const expenseResponse = await axios.get(
-          "http://localhost:4000/api/expenses"
+          `${url}/api/expenses`
         );
 
         setPayments(response.data.payments || response.data || []);

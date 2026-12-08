@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import '../SupplierStyles/SupplierForm.css'
 
 const SupplierForm = ({ onHide, setSuppliers }) => {
+    const url = import.meta.env.VITE_API_URL;
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [address, setAddress] = useState('');
@@ -39,7 +40,7 @@ const SupplierForm = ({ onHide, setSuppliers }) => {
         };
 
         
-        await fetch('http://localhost:4000/api/suppliers/add', {
+        await fetch(`${url}/api/suppliers/add`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newSupplier),
