@@ -1,5 +1,5 @@
 import React from "react";
-import "./PromocodePopup.css"; 
+import "./PromoCodePopup.css"; 
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { assets } from "../../assets/assets";
