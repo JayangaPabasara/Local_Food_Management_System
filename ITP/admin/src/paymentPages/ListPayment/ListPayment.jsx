@@ -22,6 +22,7 @@ import {
 } from "recharts";
 
 const ListPayment = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -36,9 +37,9 @@ const ListPayment = () => {
   useEffect(() => {
     const fetchPayments = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/payment");
+        const response = await axios.get(`${url}/api/payment`);
         const expenseResponse = await axios.get(
-          "http://localhost:4000/api/expenses"
+          `${url}/api/expenses`
         );
         console.log("API Response:", response.data);
         setPayments(response.data.payments || response.data || []);
@@ -105,13 +106,13 @@ const ListPayment = () => {
     try {
       if (deletionType === "income") {
         await axios.delete(
-          `http://localhost:4000/api/payment/delete/${currentId}`
+          `${url}/api/payment/delete/${currentId}`
         );
         setPayments(payments.filter((payment) => payment._id !== currentId));
         toast.success("Payment deleted successfully");
       } else if (deletionType === "expense") {
         await axios.delete(
-          `http://localhost:4000/api/expenses/delete/${currentId}`
+          `${url}/api/expenses/delete/${currentId}`
         );
         setExpenses(expenses.filter((expense) => expense._id !== currentId));
         toast.success("Expense deleted successfully");

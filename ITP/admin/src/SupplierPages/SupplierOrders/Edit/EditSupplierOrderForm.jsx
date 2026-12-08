@@ -5,7 +5,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import { useParams } from 'react-router-dom';
 
 const EditSupplierOrderForm = () => {
-  const { orderId } = useParams(); // Get order ID from the URL
+  const url = import.meta.env.VITE_API_URL;
+  const { orderId } = useParams();
   const [suppliers, setSuppliers] = useState([]);
   const [order, setOrderDetails] = useState({
     supplier: '',
@@ -19,7 +20,7 @@ const EditSupplierOrderForm = () => {
   useEffect(() => {
     const fetchSuppliers = async () => {
       try {
-        const response = await axios.get('http://localhost:4000/api/suppliers');
+        const response = await axios.get(`${url}/api/suppliers`);
         setSuppliers(response.data);
       } catch (error) {
         console.error('Error fetching suppliers:', error);
@@ -28,7 +29,7 @@ const EditSupplierOrderForm = () => {
 
     const fetchOrderDetails = async () => {
       try {
-        const response = await axios.get(`http://localhost:4000/api/supplier-orders/${orderId}`);
+        const response = await axios.get(`${url}/api/supplier-orders/${orderId}`);
         console.log('Order details fetched:', response.data);
         const { supplier, productName, quantity, unitPrice } = response.data;
         setOrderDetails({
@@ -93,7 +94,7 @@ const EditSupplierOrderForm = () => {
     };
 
     axios
-      .put(`http://localhost:4000/api/supplier-orders/update/${orderId}`, updatedOrderData)
+      .put(`${url}/api/supplier-orders/update/${orderId}`, updatedOrderData)
       .then((response) => {
         toast.success('Order updated successfully!', {
           icon: <FaCheckCircle />,

@@ -6,6 +6,7 @@ import "../deliveryStyle/deliveryform.css";
 import { toast } from "react-toastify";
 
 const EditPosts = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [formData, setFormData] = useState({
     DeliveryId: "",
     DeliveryPerson: "",
@@ -25,7 +26,7 @@ const EditPosts = () => {
   useEffect(() => {
     // Fetch the delivery data
     axios
-      .get(`http://localhost:4000/api/delivery/delivery/${id}`)
+      .get(`${url}/api/delivery/delivery/${id}`)
       .then((res) => {
         if (res.data.success) {
           setFormData({
@@ -39,7 +40,7 @@ const EditPosts = () => {
 
     // Fetch employees
     axios
-      .get("http://localhost:4000/api/employees")
+      .get(`${url}/api/employees`)
       .then((response) => {
         setEmployees(response.data); // Save the list of employees
       })
@@ -116,7 +117,7 @@ const EditPosts = () => {
     if (!validateForm()) return;
 
     axios
-      .put(`http://localhost:4000/api/delivery/delivery/update/${id}`, formData)
+      .put(`${url}/api/delivery/delivery/update/${id}`, formData)
       .then((res) => {
         if (res.data.success) {
           setFormData({

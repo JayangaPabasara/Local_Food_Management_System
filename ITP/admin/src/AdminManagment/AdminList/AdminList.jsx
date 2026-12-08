@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { assets } from "../../assets/assets";
 
 const AdminList = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [admins, setAdmins] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ const AdminList = () => {
   useEffect(() => {
     const fetchAdmins = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/admin/all");
+        const response = await axios.get(`${url}/api/admin/all`);
         setAdmins(response.data);
         setLoading(false);
       } catch (error) {
@@ -33,7 +34,7 @@ const AdminList = () => {
     const confirmDelete = window.confirm("Are you sure you want to delete this admin?");
     if(confirmDelete){
         try {
-            await axios.delete(`http://localhost:4000/api/admin/delete/${id}`);
+            await axios.delete(`${url}/api/admin/delete/${id}`);
             alert("Admin deleted successfully!");
       
             // Remove the deleted admin from the list without reloading

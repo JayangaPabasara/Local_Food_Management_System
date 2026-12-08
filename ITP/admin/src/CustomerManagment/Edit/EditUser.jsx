@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 import { useNavigate } from "react-router-dom";
 
 const EditUser = () => {
+  const url = import.meta.env.VITE_API_URL;
   const { id } = useParams(); 
   const [formData, setFormData] = useState({
     name: '',
@@ -25,7 +26,7 @@ const EditUser = () => {
 
   const fetchUser = async () => {
     try {
-      const response = await axios.get(`http://localhost:4000/api/user/${id}`);
+      const response = await axios.get(`${url}/api/user/${id}`);
       setFormData(response.data.user);
     } catch (error) {
       console.error("Error fetching user", error);
@@ -40,7 +41,7 @@ const EditUser = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.put(`http://localhost:4000/api/user/update/${id}`, formData);
+      const response = await axios.put(`${url}/api/user/update/${id}`, formData);
       navigate('/customer/list')
       toast.success('User Updated!')
     } catch (error) {

@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useParams, useNavigate } from 'react-router-dom';
 
 const EditSupplier = () => {
+  const url = import.meta.env.VITE_API_URL;
   const { id } = useParams();
   const navigate = useNavigate();
   const [supplier, setSupplier] = useState({
@@ -22,7 +23,7 @@ const EditSupplier = () => {
 
   const fetchSupplier = async () => {
     try {
-      const response = await axios.get(`http://localhost:4000/api/suppliers/${id}`);
+      const response = await axios.get(`${url}/api/suppliers/${id}`);
       setSupplier(response.data);
       setLoading(false); 
     } catch (error) {
@@ -54,7 +55,7 @@ const EditSupplier = () => {
     }
 
     try {
-      await axios.put(`http://localhost:4000/api/suppliers/update/${id}`, supplier);
+      await axios.put(`${url}/api/suppliers/update/${id}`, supplier);
       setNotification("Supplier updated successfully!");
       setTimeout(() => {
         navigate("/supplier/list"); 

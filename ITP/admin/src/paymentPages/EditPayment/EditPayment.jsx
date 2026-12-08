@@ -5,6 +5,7 @@ import "./EditPayment.css";
 import { toast } from "react-toastify";
 
 const EditPayment = () => {
+  const url = import.meta.env.VITE_API_URL;
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -23,7 +24,7 @@ const EditPayment = () => {
     const fetchPayment = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:4000/api/payment/get/${id}`
+          `${url}/api/payment/get/${id}`
         );
         if (response.data.success) {
           setPaymentData(response.data.payment);
@@ -52,7 +53,7 @@ const EditPayment = () => {
     e.preventDefault();
     try {
       await axios.put(
-        `http://localhost:4000/api/payment/update/${id}`,
+        `${url}/api/payment/update/${id}`,
         paymentData
       );
       navigate("/list-payment");

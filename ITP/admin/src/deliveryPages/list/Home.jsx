@@ -9,6 +9,7 @@ import emailIcon from "../../assets/email.png";
 import { toast } from "react-toastify";
 
 const Home = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [posts, setPosts] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [error, setError] = useState(null);
@@ -21,7 +22,7 @@ const Home = () => {
   const retrievePosts = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:4000/api/delivery/deliveries"
+        `${url}/api/delivery/deliveries`
       );
       if (res.data.success) {
         setPosts(res.data.deliveries);
@@ -41,7 +42,7 @@ const Home = () => {
 
     try {
       const res = await axios.delete(
-        `http://localhost:4000/api/delivery/delivery/delete/${id}`
+        `${url}/api/delivery/delivery/delete/${id}`
       );
       if (res.data.success) {
         retrievePosts(); // Refresh the list after deletion

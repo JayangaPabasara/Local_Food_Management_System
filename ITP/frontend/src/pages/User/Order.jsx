@@ -28,6 +28,7 @@ const OrderItemsModal = ({ isOpen, onClose, items }) => {
 };
 
 const Order = () => {
+  const url = import.meta.env.VITE_API_URL;
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -38,7 +39,7 @@ const Order = () => {
     const fetchOrders = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await axios.get('http://localhost:4000/api/order/user/orders', {
+        const response = await axios.get(`${url}/api/order/user/orders`, {
           headers: { token }
         });
 
